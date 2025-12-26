@@ -13,9 +13,8 @@ RUN apt-get update && \
         curl \
         gnupg \
         ca-certificates && \
-    echo "deb [arch=${TARGETARCH}] http://repo.powerdns.com/debian bookworm-auth-${PDNS_VERSION} main" > /etc/apt/sources.list.d/pdns.list && \
     curl -fsSL https://repo.powerdns.com/FD380FBB-pub.asc | gpg --dearmor -o /usr/share/keyrings/powerdns-archive-keyring.gpg && \
-    sed -i 's/\] http/signed-by=\/usr\/share\/keyrings\/powerdns-archive-keyring.gpg] http/' /etc/apt/sources.list.d/pdns.list && \
+    echo "deb [signed-by=/usr/share/keyrings/powerdns-archive-keyring.gpg] http://repo.powerdns.com/debian bookworm-auth-${PDNS_VERSION} main" > /etc/apt/sources.list.d/pdns.list && \
     apt-get update && \
     apt-get install -y \
         pdns-server \
